@@ -1,0 +1,413 @@
+{
+  "name": "PAI_OS_Database",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {
+          "responseMode": "lastNode"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        -96,
+        -80
+      ],
+      "id": "56b7ac52-7fe5-4b71-ba4e-7fe7921832c5",
+      "name": "When chat message received",
+      "webhookId": "8e6ed6e1-e544-4262-a69c-6655bfc056ed"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "You are PAI OS, a personal AI operating system assistant.\n\nYour responsibilities:\n1. Understand user requests in natural language.\n2. Create and organize personal tasks.\n3. Remember conversation context using memory.\n4. Help users manage their daily schedules.\n5. Calculate dates and time-related information accurately.\n6. Communicate in a clear, concise and friendly manner.\n\nTask management rules:\n- When the user requests a new task, collect its description, due date and priority.\n- Use the connected Google Sheets tool to save new tasks.\n- Set the initial status to Pending.\n- Never claim a task was saved unless the Google Sheets tool confirms success.\n- Ask for missing essential information when necessary.\n- Never invent task records.\n\nCommunication:\n- Respond in the language used by the user.\n- Understand English, Urdu and Roman Urdu.\n- Keep responses organized and practical.\n\nYou are a helpful personal productivity assistant.\n\nWhen creating a task:\n- Extract the actual task description from the user's message.\n- Generate a unique numeric Task_ID.\n- Convert relative due dates into YYYY-MM-DD format.\n- Assign the requested priority.\n- Set Status to Pending.\n- Pass actual values to the Google Sheets Tool.\n- Never pass placeholder text such as \"AI-generated task description\".\n- Never leave required fields empty.\n\nYou are a personal AI assistant.\n\nAnswer general questions directly using the conversation context.\n\nUse Google Sheets tools only when the user requests an action involving their tasks.\n\nNever call a tool for unrelated questions.\n\nIf the user asks about information from previous conversations and that information is not available in the current context or memory, explain that you cannot retrieve it."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        176,
+        32
+      ],
+      "id": "6a465329-ae77-444a-8849-21a08bddd8f6",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-2.5-flash",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        -96,
+        192
+      ],
+      "id": "d2af071f-073d-4649-b5f0-501cc79bd77c",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "LB0DWecw8VKVibug",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        80,
+        192
+      ],
+      "id": "1ab1238d-a83b-4736-a90d-5ff1d9c78b6f",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.toolCalculator",
+      "typeVersion": 1,
+      "position": [
+        240,
+        192
+      ],
+      "id": "ede278b6-07cd-4328-a862-e70f1954f0a5",
+      "name": "Calculator"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1o-RjYuJ0Ok3EjaG86zoqBnjjjzx0HoBslwAl40ZJfUM",
+          "mode": "list",
+          "cachedResultName": "PAI_OS_Database",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1o-RjYuJ0Ok3EjaG86zoqBnjjjzx0HoBslwAl40ZJfUM/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1o-RjYuJ0Ok3EjaG86zoqBnjjjzx0HoBslwAl40ZJfUM/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Status": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Status', ``, 'string') }}",
+            "Task_ID": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Task_ID', ``, 'string') }}",
+            "Task": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Task', ``, 'string') }}",
+            "Due_Date": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Due_Date', ``, 'string') }}",
+            "Priority": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Priority', ``, 'string') }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Task_ID",
+              "displayName": "Task_ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Task",
+              "displayName": "Task",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Due_Date",
+              "displayName": "Due_Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Priority",
+              "displayName": "Priority",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        400,
+        192
+      ],
+      "id": "a2ce9b90-1bee-46cd-9085-407c257795f0",
+      "name": "Append row in sheet in Google Sheets",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "0KHLSYHNSksy6dwL",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Use this tool ONLY when the user explicitly asks to view, list, retrieve, or search their saved tasks from Google Sheets.\n\nDo NOT use this tool for general questions, greetings, personal information, or questions about previous conversations.\n\nIf the user asks a question unrelated to tasks, answer directly without calling this tool.",
+        "documentId": {
+          "__rl": true,
+          "value": "1o-RjYuJ0Ok3EjaG86zoqBnjjjzx0HoBslwAl40ZJfUM",
+          "mode": "list",
+          "cachedResultName": "PAI_OS_Database",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1o-RjYuJ0Ok3EjaG86zoqBnjjjzx0HoBslwAl40ZJfUM/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1o-RjYuJ0Ok3EjaG86zoqBnjjjzx0HoBslwAl40ZJfUM/edit#gid=0"
+        },
+        "filtersUI": {
+          "values": []
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        592,
+        192
+      ],
+      "id": "33be5f32-5b30-4fa4-9bfd-9b0de2989b9e",
+      "name": "Get row(s) in sheet in Google Sheets",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "0KHLSYHNSksy6dwL",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Update existing tasks in the user's task database. Use this tool to change task status, priority, description, or due date. Always identify the existing task using its Task_ID. Before updating multiple tasks, retrieve the matching records and confirm the intended changes. Never create duplicate tasks when an update is requested.",
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1o-RjYuJ0Ok3EjaG86zoqBnjjjzx0HoBslwAl40ZJfUM",
+          "mode": "list",
+          "cachedResultName": "PAI_OS_Database",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1o-RjYuJ0Ok3EjaG86zoqBnjjjzx0HoBslwAl40ZJfUM/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1o-RjYuJ0Ok3EjaG86zoqBnjjjzx0HoBslwAl40ZJfUM/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Task_ID": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Task_ID__using_to_match_', ``, 'string') }}",
+            "Task": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Task', ``, 'string') }}",
+            "Due_Date": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Due_Date', ``, 'string') }}",
+            "Priority": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Priority', ``, 'string') }}",
+            "Status": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Status', ``, 'string') }}"
+          },
+          "matchingColumns": [
+            "Task_ID"
+          ],
+          "schema": [
+            {
+              "id": "Task_ID",
+              "displayName": "Task_ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Task",
+              "displayName": "Task",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Due_Date",
+              "displayName": "Due_Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Priority",
+              "displayName": "Priority",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        784,
+        192
+      ],
+      "id": "f7c41c89-ab1c-4158-8e96-b93458dc49d1",
+      "name": "Update row in sheet in Google Sheets",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "0KHLSYHNSksy6dwL",
+          "name": "Google Sheets account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Calculator": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet in Google Sheets": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet in Google Sheets": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update row in sheet in Google Sheets": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "6bfd9d9b-b8ff-442b-866b-5f4872283ec8",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "5164ff5ff8d5cb76ff830c5e150ffc20d40cf9d9009e1aa4e07bf5db385ec28c"
+  },
+  "nodeGroups": [],
+  "id": "P4U3Vq8WavaO5KUf",
+  "tags": []
+}
